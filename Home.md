@@ -1,3 +1,60 @@
 # Welcome to the DBTester wiki!
 
+## Getting started and setting up a connection to my database
+
+```csharp
+string connection = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=tempdb;Integrated Security=True;";
+
+DatabaseTester tester = new VulcanAnalytics.DBTester.MsSqlDatabaseTester(connection);
+```
+
+
+## My database *Has* something?
+```csharp
+tester.ExecuteStatementWithoutResult("create schema [testing];");
+tester.ExecuteStatementWithoutResult("create table [testing].[TestPerson]([TestId] int, [Name] varchar(255), [ModifiedDate] datetime);");
+
+// HasSchema
+bool hasSchema;
+hasSchema = tester.HasSchema("testing");
+
+// HasTable
+bool hasTable;
+hasTable = tester.HasTable("testing","TestPerson");
+```
+
+## Executing my SQL statements
+
+```csharp
+// ExecuteStatementWithoutResult
+tester.ExecuteStatementWithoutResult("drop table if exists [dbo].[TestPerson];");
+tester.ExecuteStatementWithoutResult("create table [dbo].[TestPerson]([TestId] int, [Name] varchar(255), [ModifiedDate] datetime);");
+tester.ExecuteStatementWithoutResult("insert into [dbo].[TestPerson] values(1,'Joe','2018-09-28T12:49:13.576');");
+tester.ExecuteStatementWithoutResult("insert into [dbo].[TestPerson] values(2,'John','2018-10-01T18:31:29.256');");
+
+// ExecuteStatementWithResult
+var results = tester.ExecuteStatementWithResult("select [TestId] from [dbo].[TestPerson] where [ModifiedDate] >= '2018-10-01T00:00:00.000';");
+
+// work with System.Data.DataSet as normal
+var rowCount = results.Tables[0].Rows.Count;
+var name = results.Tables[0].Rows[0]["Name"];
+```
+
+## Working with table data
+
+```csharp
+var columns = new string[] { "TestId", "Name", "ModifiedDate" };
+var data = new object[]
+    {
+        new Object[]{1,"Joe","2018-09-28T12:49:13.576"},
+        new Object[]{2,"John","2018-10-01T18:31:29.256"}
+    };
+
+// InsertData
+tester.InsertData("dbo", "mytesttable", columns, data);
+
+// RowCount
+tester.RowCount("dbo", "mytesttable");
+```
+
 To learn how to use the `InsertData` method please [go here](InsertData)
