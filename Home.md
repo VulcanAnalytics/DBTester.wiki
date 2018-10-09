@@ -58,3 +58,5 @@ tester.RowCount("dbo", "mytesttable");
 ```
 
 To learn how to use the `InsertData` method please [go here](InsertData)
+
+To learn how to use the `RowCount` method please [go here](RowCount)
