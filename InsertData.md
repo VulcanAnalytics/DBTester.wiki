@@ -110,7 +110,7 @@ var data = new object[]
 tester.InsertData(schemaName, tableName, columns, data, defaults);
 ```
 
-Insert of data into a table some `null` columns.
+Insert of data into a table with a `null` column.
 
 ```csharp
 // Setup the Database Tester object using the MS SQL implementation
