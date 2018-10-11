@@ -50,13 +50,33 @@ var data = new object[]
         new Object[]{2,"John","2018-10-01T18:31:29.256"}
     };
 
+
 // InsertData
 tester.InsertData("dbo", "mytesttable", columns, data);
 
+
 // RowCount
-tester.RowCount("dbo", "mytesttable");
+var rowcountcount = tester.RowCount("dbo", "mytesttable");
+
+Assert.AreEqual(2,rowcountcount);
+
+
+// ClearTable
+tester.ClearTable("dbo", "mytesttable");
+
+Assert.AreEqual(0,tester.RowCount("dbo", "mytesttable"));
+
+
+// DropTable
+tester.DropTable("dbo", "mytesttable");
+
+Assert.IsFalse(tester.HasTable("dbo", "mytesttable"));
 ```
 
 To learn how to use the `InsertData` method please [go here](InsertData)
 
 To learn how to use the `RowCount` method please [go here](RowCount)
+
+To learn how to use the `ClearTable` method please [go here](ClearTable)
+
+To learn how to use the `DropTable` method please [go here](DropTable)
