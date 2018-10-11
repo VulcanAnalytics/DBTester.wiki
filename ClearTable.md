@@ -18,7 +18,7 @@ The database schema which hosts the object.
 
 `objectName` String
 
-The name of the database table or view which we should delete data from.
+The name of the database table which we should delete data from.
 
 ### Examples
 
