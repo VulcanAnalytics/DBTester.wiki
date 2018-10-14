@@ -25,6 +25,8 @@ hasTable = tester.HasTable("testing","TestPerson");
 
 To learn how to use the `HasSchema` method please [go here](HasSchema)
 
+To learn how to use the `HasTable` method please [go here](HasTable)
+
 ## Executing my SQL statements
 
 ```csharp
