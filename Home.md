@@ -23,6 +23,8 @@ bool hasTable;
 hasTable = tester.HasTable("testing","TestPerson");
 ```
 
+To learn how to use the `HasSchema` method please [go here](HasSchema)
+
 ## Executing my SQL statements
 
 ```csharp
