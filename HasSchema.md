@@ -14,7 +14,7 @@ Parameters
 
 `schemaName` String
 
-The database schema which we want to check for the presence off.
+The database schema which we want to check for the presence of.
 
 ### Examples
 
