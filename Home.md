@@ -44,6 +44,10 @@ var rowCount = results.Tables[0].Rows.Count;
 var name = results.Tables[0].Rows[0]["Name"];
 ```
 
+To learn how to use the `ExecuteStatementWithoutResult` method please [go here](ExecuteStatementWithoutResult)
+
+To learn how to use the `ExecuteStatementWithResult` method please [go here](ExecuteStatementWithResult)
+
 ## Working with table data
 
 ```csharp
