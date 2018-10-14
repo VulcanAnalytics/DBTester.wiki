@@ -5,10 +5,10 @@ Remove all rows of data from the table.
 ### Overloads
 
 ```csharp
-public int ClearTable(string schemaName, string objectName);
+public int ClearTable(string schemaName, string tableName);
 ```
 
-### ClearTable(string schemaName, string objectName)
+### ClearTable(string schemaName, string tableName)
 
 Parameters
 
@@ -16,7 +16,7 @@ Parameters
 
 The database schema which hosts the object.
 
-`objectName` String
+`tableName` String
 
 The name of the database table which we should delete data from.
 
@@ -25,7 +25,6 @@ The name of the database table which we should delete data from.
 Delete all the data held in a table.
 
 ```csharp
-
 // Setup the Database Tester object using the MS SQL implementation
 var connectionstring = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=tempdb;Integrated Security=SSPI;";
 VulcanAnalytics.DBTester.DatabaseTester tester = new VulcanAnalytics.DBTester.MsSqlDatabaseTester(connectionstring);
