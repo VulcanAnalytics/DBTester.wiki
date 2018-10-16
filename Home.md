@@ -69,6 +69,12 @@ var rowcountcount = tester.RowCount("dbo", "mytesttable");
 Assert.AreEqual(2,rowcountcount);
 
 
+// ObjectData
+var tableContent = tester.Objectdata("dbo", "mytesttable");
+
+Assert.AreEqual("Joe",tableContent.Rows[0]["Name"]);
+
+
 // ClearTable
 tester.ClearTable("dbo", "mytesttable");
 
@@ -82,6 +88,8 @@ Assert.IsFalse(tester.HasTable("dbo", "mytesttable"));
 ```
 
 To learn how to use the `InsertData` method please [go here](InsertData)
+
+To learn how to use the `ObjectData` method please [go here](ObjectData)
 
 To learn how to use the `RowCount` method please [go here](RowCount)
 
