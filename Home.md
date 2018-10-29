@@ -37,7 +37,7 @@ tester.ExecuteStatementWithoutResult("insert into [dbo].[TestPerson] values(1,'J
 tester.ExecuteStatementWithoutResult("insert into [dbo].[TestPerson] values(2,'John','2018-10-01T18:31:29.256');");
 
 // ExecuteStatementWithResult
-var results = tester.ExecuteStatementWithResult("select [TestId] from [dbo].[TestPerson] where [ModifiedDate] >= '2018-10-01T00:00:00.000';");
+var results = tester.ExecuteStatementWithResult("select [TestId],[Name] from [dbo].[TestPerson] where [ModifiedDate] >= '2018-10-01T00:00:00.000';");
 
 // work with System.Data.DataSet as normal
 var rowCount = results.Tables[0].Rows.Count;
@@ -51,11 +51,17 @@ To learn how to use the `ExecuteStatementWithResult` method please [go here](Exe
 ## Working with table data
 
 ```csharp
+// create a table for testing
+tester.DropTable("dbo", "mytesttable");
+tester.ExecuteStatementWithoutResult("create table [dbo].[mytesttable]([TestId] int, [Name] varchar(255), [ModifiedDate] datetime);");
+
+
+// Prepare data to insert
 var columns = new string[] { "TestId", "Name", "ModifiedDate" };
 var data = new object[]
     {
-        new Object[]{1,"Joe","2018-09-28T12:49:13.576"},
-        new Object[]{2,"John","2018-10-01T18:31:29.256"}
+        new object[]{1,"Joe","2018-09-28T12:49:13.576"},
+        new object[]{2,"John","2018-10-01T18:31:29.256"}
     };
 
 
@@ -70,7 +76,7 @@ Assert.AreEqual(2,rowcountcount);
 
 
 // ObjectData
-var tableContent = tester.Objectdata("dbo", "mytesttable");
+var tableContent = tester.ObjectData("dbo", "mytesttable");
 
 Assert.AreEqual("Joe",tableContent.Rows[0]["Name"]);
 
